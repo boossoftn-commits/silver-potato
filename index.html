@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تيتان لايف PRO | باقة beIN MAX</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        
+        :root {
+            --bg-main: #0b0f19;
+            --bg-cards: #111827;
+            --primary: #8b5cf6;
+            --accent: #f59e0b;
+            --text-color: #f8fafc;
+            --sport-max: #4c1d95; /* اللون البنفسجي الشهير لشبكة beIN */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-color); padding-bottom: 40px; }
+
+        header {
+            background: rgba(17, 24, 39, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #1f2937;
+        }
+        .logo { font-size: 22px; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+
+        .main-layout { max-width: 1200px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 25px; }
+
+        .player-section { background-color: var(--bg-cards); border-radius: 16px; overflow: hidden; border: 1px solid #1e293b; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+        .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        .player-info { padding: 15px; background: #070a12; text-align: right; }
+        .player-info h2 { font-size: 18px; font-weight: 700; color: #fff; }
+
+        .section-title { font-size: 18px; font-weight: 700; margin: 20px 0 10px 0; padding-right: 10px; border-right: 4px solid var(--accent); }
+
+        .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+        .channel-card { background-color: var(--bg-cards); border-radius: 12px; padding: 25px 10px; text-align: center; cursor: pointer; border: 1px solid #1e293b; transition: all 0.2s; }
+        .channel-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+        
+        /* شعار قنوات ماكس */
+        .max-logo { width: 50px; height: 50px; background: var(--sport-max); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #fff; border: 2px solid #374151; }
+        .channel-name { font-weight: 700; font-size: 14px; }
+
+        @media (min-width: 768px) {
+            .main-layout { grid-template-columns: 1fr 2fr; }
+            .player-wrapper { grid-column: 2; position: sticky; top: 20px; height: max-content; }
+            .content-wrapper { grid-column: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">👑 تيتان لايف | باقة <span>beIN SPORTS MAX</span></a>
+    </header>
+
+    <main class="main-layout">
+        
+        <!-- مشغل الفيديو -->
+        <div class="player-wrapper">
+            <div class="player-section">
+                <div class="video-container">
+                    <video id="video-player" controls autoplay playsinline muted></video>
+                </div>
+                <div class="player-info">
+                    <h2 id="current-channel-name">اختر قناة MAX لبدء البث المباشر</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة قنوات MAX -->
+        <div class="content-wrapper">
+            <h3 class="section-title">📺 باقة بطولات إفريقيا وأوروبا المباشرة</h3>
+            <div class="channels-grid">
+                
+                <!-- قناة MAX 1 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 1 HD', 'https://tny.im/max1')">
+                    <div class="max-logo">MAX 1</div>
+                    <div class="channel-name">beIN MAX 1</div>
+                </div>
+
+                <!-- قناة MAX 2 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 2 HD', 'https://tny.im/max2')">
+                    <div class="max-logo">MAX 2</div>
+                    <div class="channel-name">beIN MAX 2</div>
+                </div>
+
+                <!-- قناة MAX 3 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 3 HD', 'https://tny.im/max3')">
+                    <div class="max-logo">MAX 3</div>
+                    <div class="channel-name">beIN MAX 3</div>
+                </div>
+
+                <!-- قناة MAX 4 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 4 HD', 'https://tny.im/max4')">
+                    <div class="max-logo">MAX 4</div>
+                    <div class="channel-name">beIN MAX 4</div>
+                </div>
+
+                <!-- قناة MAX 5 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 5 HD', 'https://tny.im/max5')">
+                    <div class="max-logo">MAX 5</div>
+                    <div class="channel-name">beIN MAX 5</div>
+                </div>
+
+                <!-- قناة MAX 6 -->
+                <div class="channel-card" onclick="changeChannel('beIN Sports MAX 6 HD', 'https://tny.im/max6')">
+                    <div class="max-logo">MAX 6</div>
+                    <div class="channel-name">beIN MAX 6</div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        var activeHls = null;
+        // بروكسي لكسر حماية السيرفرات ومنع الدوران المستمر لقنوات ماكس المشفرة
+        var proxy = "https://corsproxy.io/?"; 
+
+        function changeChannel(name, rawUrl) {
+            document.getElementById('current-channel-name').innerText = "جاري تشغيل: " + name;
+            var video = document.getElementById('video-player');
+            
+            // دمج رابط البث مع البروكسي لتخطي الحظر
+            var finalStreamUrl = proxy + encodeURIComponent(rawUrl);
+            
+            video.muted = true; // كتم الصوت إجباري للسماح بالتشغيل الفوري في المتصفح
+
+            if (activeHls) { activeHls.destroy(); }
+            
+            if (Hls.isSupported()) {
+                var hls = new Hls();
+                activeHls = hls;
+                hls.loadSource(finalStreamUrl);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() { 
+                    video.play(); 
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = finalStreamUrl;
+                video.addEventListener('loadedmetadata', function() { video.play(); });
+            }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
